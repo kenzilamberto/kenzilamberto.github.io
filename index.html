@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kenzi Lamberto | Data Analyst</title>
+<meta name="description" content="Kenzi Lamberto: data analyst with an actuarial background and a Master of Data Science from the University of Melbourne.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/schibsted-grotesk@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/schibsted-grotesk@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/400-italic.css">
+<script>
+  (function(){
+    var t=null;
+    try{t=localStorage.getItem("theme")}catch(e){}
+    if(!t){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}
+    document.documentElement.setAttribute("data-theme",t);
+  })();
+</script>
+<style>
+  :root{
+    --bg:#F3F6F6;      /* cool mineral grey */
+    --ink:#17262B;     /* deep slate */
+    --muted:#566A70;
+    --rule:#CFD9DA;
+    --accent:#2B6A86;  /* steel blue */
+    --wash:#E3ECEE;
+    --sans:"Schibsted Grotesk",system-ui,sans-serif;
+    --serif:"Newsreader",Georgia,serif;
+    --navbg:rgba(243,246,246,.86);
+    color-scheme:light;
+  }
+  [data-theme="dark"]{
+    --bg:#121B1E;
+    --ink:#E3EBEC;
+    --muted:#93A6AB;
+    --rule:#2A3A3E;
+    --accent:#86BCD6;
+    --wash:#1E2C30;
+    --navbg:rgba(18,27,30,.86);
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 1.1875rem/1.6 var(--serif);transition:background-color .25s,color .25s}
+  @media (prefers-reduced-motion:reduce){body{transition:none}}
+  [id]{scroll-margin-top:4.5rem}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  a{color:var(--accent);text-underline-offset:.18em;text-decoration-thickness:1px}
+  a:hover{text-decoration-thickness:2px}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+  .wrap{max-width:46rem;margin:0 auto;padding:0 1.5rem}
+
+  /* Sticky nav */
+  .nav{position:sticky;top:0;z-index:10;background:var(--navbg);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+  .nav .wrap{display:flex;align-items:center;gap:1.5rem;height:3.5rem}
+  .nav .home{font:700 1rem var(--sans);color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap}
+  .nav ul{display:flex;gap:1.25rem;margin:0;padding:0;list-style:none;font:500 .95rem var(--sans)}
+  .nav ul a{color:var(--muted);text-decoration:none}
+  .nav ul a:hover{color:var(--ink)}
+  .theme{flex:none;width:2.25rem;height:2.25rem;display:grid;place-items:center;border:1px solid var(--rule);border-radius:50%;
+         background:transparent;color:var(--ink);cursor:pointer;padding:0}
+  .theme:hover{background:var(--wash)}
+  .theme:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .theme svg{width:1.05rem;height:1.05rem}
+  [data-theme="dark"] .icon-moon,[data-theme="light"] .icon-sun{display:none}
+
+  /* Tool tags */
+  .tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0 0;padding:0;list-style:none}
+  .tags li{font:500 .8125rem/1 var(--sans);color:var(--muted);border:1px solid var(--rule);padding:.35rem .6rem;border-radius:999px}
+
+  .now{font:500 1rem/1.5 var(--sans);color:var(--muted);margin:0 0 1.5rem;padding-left:.9rem;border-left:2px solid var(--accent)}
+  .now b{color:var(--ink);font-weight:700}
+
+  /* Hero */
+  header{padding:3.5rem 0 0}
+  .id{display:flex;gap:1.5rem;align-items:center}
+  .photo{width:5.5rem;height:5.5rem;border-radius:50%;object-fit:cover;flex:none;background:var(--wash);
+         display:grid;place-items:center;font:700 1.6rem var(--sans);color:var(--accent)}
+  h1{font:700 clamp(2.6rem,7vw,4rem)/1 var(--sans);letter-spacing:-.025em;margin:0}
+  .role{font:500 1.125rem/1.4 var(--sans);color:var(--muted);margin:.5rem 0 0}
+  .lede{font-size:1.375rem;line-height:1.5;margin:2rem 0 1.25rem;max-width:36rem}
+  .links{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font:500 1rem var(--sans);margin:0;padding:0;list-style:none}
+
+  /* The one memorable thing: a seismogram trace */
+  .trace{display:block;width:100%;height:80px;margin:3rem 0 0}
+  .trace path{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linejoin:round;
+              stroke-dasharray:3000;stroke-dashoffset:3000;animation:draw 2.6s cubic-bezier(.4,0,.2,1) .3s forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @media (prefers-reduced-motion:reduce){.trace path{animation:none;stroke-dashoffset:0}}
+  .trace-note{font:italic 400 .95rem var(--serif);color:var(--muted);margin:.25rem 0 0;text-align:right}
+
+  /* Sections */
+  section{padding:3.5rem 0 0}
+  h2{font:700 1.5rem/1.2 var(--sans);letter-spacing:-.01em;margin:0 0 1.25rem;padding-bottom:.6rem;border-bottom:1px solid var(--rule)}
+  h3{font:700 1.125rem/1.3 var(--sans);margin:0}
+  p{margin:0 0 1rem}
+
+  /* Timeline rows: dates in a left column because the content is a sequence */
+  .row{display:grid;grid-template-columns:10.5rem 1fr;gap:0 1.5rem;padding:1.1rem 0;border-top:1px solid var(--rule)}
+  .row:first-of-type{border-top:0;padding-top:0}
+  .when{font:500 .95rem/1.5 var(--sans);color:var(--muted);padding-top:.1rem}
+  .where{font:500 1rem/1.4 var(--sans);color:var(--muted);margin:.15rem 0 .5rem}
+  .row ul{margin:0;padding-left:1.1rem}
+  .row li{margin:.2rem 0}
+
+  /* Projects */
+  .project{padding:1.1rem 0;border-top:1px solid var(--rule)}
+  .project:first-of-type{border-top:0;padding-top:0}
+  .project p{margin:.4rem 0 .4rem}
+  .project .meta{font:500 .95rem var(--sans);color:var(--muted);margin:0}
+
+  .skills{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+  .skills li{font:500 .95rem var(--sans);background:var(--wash);padding:.3rem .75rem;border-radius:999px}
+
+  footer{padding:4rem 0 3rem;font:500 .95rem var(--sans);color:var(--muted)}
+
+  @media (max-width:720px){
+    .nav ul{display:none}
+  }
+  @media (max-width:560px){
+    header{padding-top:2.5rem}
+    .id{flex-direction:column;align-items:flex-start;gap:1rem}
+    .row{grid-template-columns:1fr}
+    .when{padding:0 0 .2rem}
+  }
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="home" href="#top">Kenzi Lamberto</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="theme" type="button" id="theme-toggle" aria-label="Switch to dark theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2 12h2.2M19.8 12H22M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+    </button>
+  </div>
+</nav>
+<div class="wrap">
+
+<header id="top">
+  <div class="id">
+    <img class="photo" src="photo.jpg" alt="Kenzi Lamberto"
+         onerror="this.outerHTML='&lt;div class=&quot;photo&quot; aria-hidden=&quot;true&quot;&gt;KL&lt;/div&gt;'">
+    <div>
+      <h1>Kenzi Lamberto</h1>
+      <p class="role">Data analyst, Melbourne</p>
+    </div>
+  </div>
+
+  <p class="lede">I turn messy financial and insurance data into tools people actually use. Three years as an actuarial and data analyst in Jakarta, now completing a Master of Data Science at the University of Melbourne.</p>
+
+  <p class="now"><b>Currently</b> looking for data analyst and data scientist roles in Melbourne.</p>
+
+  <ul class="links">
+    <li><a href="mailto:kenzilamberto.kl@gmail.com">Email</a></li>
+    <li><a href="https://www.linkedin.com/in/kenzilamberto/">LinkedIn</a></li>
+    <li><a href="https://github.com/kenzilamberto">GitHub</a></li>
+    <li><a href="resume.pdf">Resume (PDF)</a></li>
+  </ul>
+
+  <svg class="trace" viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,40.6 L4,39.1 L8,41.0 L12,38.8 L16,41.1 L20,39.4 L24,39.4 L28,40.3 L32,38.6 L36,41.0 L40,40.2 L44,39.5 L48,39.5 L52,39.6 L56,40.6 L60,38.9 L64,40.8 L68,39.0 L72,39.8 L76,39.9 L80,39.3 L84,41.3 L88,38.9 L92,41.2 L96,39.9 L100,39.3 L104,40.3 L108,39.9 L112,40.4 L116,39.0 L120,40.2 L124,39.9 L128,39.9 L132,41.3 L136,39.0 L140,40.6 L144,38.7 L148,40.3 L152,39.2 L156,40.9 L160,39.8 L164,39.9 L168,40.6 L172,38.6 L176,41.2 L180,39.6 L184,39.0 L188,40.1 L192,39.0 L196,40.7 L200,39.0 L204,41.1 L208,39.9 L212,40.8 L216,40.4 L220,38.8 L224,41.3 L228,39.3 L232,39.8 L236,40.7 L240,40.0 L244,39.9 L248,39.7 L252,40.9 L256,39.1 L260,41.0 L264,39.1 L268,40.9 L272,40.8 L276,39.3 L280,41.0 L284,39.5 L288,40.7 L292,39.2 L296,39.9 L300,41.0 L304,39.5 L308,41.0 L312,39.3 L316,40.6 L320,40.8 L324,40.1 L328,40.3 L332,38.6 L336,41.0 L340,39.6 L344,39.6 L348,40.8 L352,40.1 L356,40.6 L360,39.5 L364,41.3 L368,40.1 L372,39.3 L376,41.0 L380,40.0 L384,40.4 L388,38.6 L392,40.6 L396,39.4 L400,41.2 L404,41.1 L408,38.9 L412,40.6 L416,38.7 L420,40.2 L424,38.9 L428,39.8 L432,39.5 L436,38.6 L440,40.6 L444,39.3 L448,41.2 L452,39.1 L456,39.1 L460,40.5 L464,39.2 L468,41.0 L472,39.0 L476,41.3 L480,39.0 L484,41.1 L488,40.1 L492,38.8 L496,41.3 L500,38.8 L504,40.7 L508,39.4 L512,41.2 L516,39.8 L520,38.8 L524,41.0 L528,38.7 L532,41.2 L536,39.2 L540,39.3 L544,40.8 L548,38.9 L552,41.2 L556,38.8 L560,40.9 L564,34.8 L568,30.0 L572,57.2 L576,16.6 L580,54.3 L584,21.0 L588,57.9 L592,20.5 L596,24.2 L600,39.1 L604,25.5 L608,55.3 L612,20.0 L616,51.9 L620,52.4 L624,45.8 L628,48.7 L632,33.5 L636,48.6 L640,30.3 L644,50.9 L648,41.3 L652,47.1 L656,52.8 L660,36.1 L664,47.8 L668,32.4 L672,46.9 L676,44.1 L680,43.1 L684,47.4 L688,37.2 L692,46.1 L696,31.4 L700,41.5 L704,34.2 L708,43.0 L712,44.2 L716,32.7 L720,44.6 L724,36.5 L728,44.1 L732,36.7 L736,39.3 L740,44.4 L744,36.1 L748,43.5 L752,36.8 L756,39.4 L760,38.1 L764,36.8 L768,43.7 L772,35.6 L776,43.6 L780,38.5 L784,42.2 L788,42.1 L792,38.6 L796,40.6 L800,37.7 L804,42.5 L808,36.6 L812,38.4 L816,39.6 L820,39.2 L824,41.2 L828,37.1 L832,40.2 L836,37.3 L840,41.1 L844,38.6 L848,38.4 L852,41.4 L856,38.7 L860,42.0 L864,38.4 L868,40.8 L872,41.1 L876,37.9 L880,42.3 L884,38.2 L888,39.9 L892,40.0 L896,41.7 L900,41.8 L904,38.0 L908,41.1 L912,38.0 L916,40.5 L920,39.6 L924,39.2 L928,40.0 L932,39.6 L936,41.2 L940,38.5 L944,40.9 L948,39.6 L952,38.8 L956,40.9 L960,38.8 L964,41.2 L968,38.8 L972,40.3 L976,40.4 L980,39.7 L984,40.9 L988,38.5 L992,41.1 L996,38.8 L1000,40.2" vector-effect="non-scaling-stroke"/>
+  </svg>
+  <p class="trace-note">Earthquakes, modelled: my first paper used copulas to model simultaneous ground shaking.</p>
+</header>
+
+<main>
+<section id="about">
+  <h2>About</h2>
+  <p>I studied actuarial science at IPB University in Indonesia, then spent three years pricing insurance products, building profitability tools and cleaning national-scale datasets. I came to Melbourne on an Australia Awards Scholarship to go deeper on machine learning and statistical modelling.</p>
+  <p>I like work where the analysis has to survive contact with real decisions: a pricing call, a payout schedule, a compliance review. I also tutor Data Visualisation for Analytics and Critical Thinking with Data at the University of Melbourne.</p>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+
+  <div class="row">
+    <div class="when">Feb – May 2026</div>
+    <div>
+      <h3>Data Science Intern</h3>
+      <p class="where">Melbourne Data Analytics Platform (MDAP)</p>
+      <ul>
+        <li>Built a pipeline from students’ Spotify listening histories and the first dashboard prototype of their song choices</li>
+      </ul>
+      <ul class="tags" aria-label="Tools"><li>Python</li><li>Data pipelines</li><li>Dashboards</li></ul>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="when">Jan 2022 – Sep 2024</div>
+    <div>
+      <h3>Actuarial Analyst</h3>
+      <p class="where">Indonesia Financial Group (IFG), Jakarta</p>
+      <ul>
+        <li>Migrated profitability monitoring tools from Excel to Python, cutting product analysis time by 40%</li>
+        <li>Developed pricing strategies for 8 new insurance products in Python, R and SQL, increasing projected portfolio profitability by 15%</li>
+        <li>Helped build a centralised product analytics system with Tableau dashboards, reducing decision-making time by 25%</li>
+      </ul>
+      <ul class="tags" aria-label="Tools"><li>Python</li><li>R</li><li>SQL</li><li>Tableau</li><li>Excel</li></ul>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="when">Sep 2021 – Jan 2022</div>
+    <div>
+      <h3>Data Analyst</h3>
+      <p class="where">HM Sampoerna, Jakarta</p>
+      <ul>
+        <li>Analysed records management data for 85+ Philip Morris International markets in SQL</li>
+        <li>Found a critical system migration error through SQL validation, uncovering 10% mismatched records</li>
+      </ul>
+      <ul class="tags" aria-label="Tools"><li>SQL</li><li>Data validation</li></ul>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="when">Nov 2020 – Feb 2021</div>
+    <div>
+      <h3>Data Analyst</h3>
+      <p class="where">Bank Rakyat Indonesia, Jakarta</p>
+      <ul>
+        <li>Fuzzy-matched 50,000+ COVID-19 aid (BPUM) recipients to civil registry records, finding a 10% mismatch</li>
+        <li>Automated eligibility data collection with SQL, cutting analysis time by 70%</li>
+      </ul>
+      <ul class="tags" aria-label="Tools"><li>Python</li><li>SQL</li><li>Excel</li><li>Tableau</li><li>Fuzzy matching</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+
+  <div class="project">
+    <h3><a href="https://mdap-internship.github.io/interns/kenzi-lamberto-kenzilamberto/">Spotify listening dashboard</a></h3>
+    <p>My MDAP internship report: what I built, where the project changed direction, and what I learned along the way.</p>
+    <ul class="tags" aria-label="Tools"><li>Python</li><li>Data pipelines</li><li>Dashboard design</li></ul>
+  </div>
+
+  <!-- Add your capstone here: copy the block above and change the text, link and tags. -->
+</section>
+
+<section id="publications">
+  <h2>Publications</h2>
+
+  <div class="project">
+    <h3><a href="https://doi.org/10.1007/s40808-023-01846-8">Developing an earthquake model based on simultaneous peak ground acceleration occurrences using the D-vine copula approach</a></h3>
+    <p class="meta"><i>Modeling Earth Systems and Environment</i>, 2023</p>
+    <ul class="tags" aria-label="Topics"><li>Copulas</li><li>Dependence modelling</li><li>Seismic risk</li></ul>
+  </div>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <div class="row">
+    <div class="when">2025 – 2026</div>
+    <div>
+      <h3>Master of Data Science</h3>
+      <p class="where">The University of Melbourne. WAM 78.63, Australia Awards Scholarship</p>
+    </div>
+  </div>
+  <div class="row">
+    <div class="when">2017 – 2021</div>
+    <div>
+      <h3>BSc (Honours) in Actuarial Science</h3>
+      <p class="where">IPB University. GPA 3.87/4.00, Unggulan Scholarship</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <ul class="skills">
+    <li>Python</li><li>R</li><li>SQL</li><li>Tableau</li><li>Excel</li>
+    <li>Machine learning</li><li>Statistical modelling</li><li>Actuarial pricing</li><li>Data visualisation</li>
+  </ul>
+</section>
+</main>
+
+<footer id="contact">
+  Open to data analyst and data scientist roles in Melbourne. <a href="mailto:kenzilamberto.kl@gmail.com">Get in touch</a>.
+</footer>
+
+</div>
+<script>
+  (function(){
+    var root=document.documentElement, btn=document.getElementById("theme-toggle");
+    function label(){btn.setAttribute("aria-label", root.getAttribute("data-theme")==="dark"?"Switch to light theme":"Switch to dark theme")}
+    label();
+    btn.addEventListener("click",function(){
+      var next=root.getAttribute("data-theme")==="dark"?"light":"dark";
+      root.setAttribute("data-theme",next);
+      try{localStorage.setItem("theme",next)}catch(e){}
+      label();
+    });
+  })();
+</script>
+</body>
+</html>
