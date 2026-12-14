@@ -83,13 +83,6 @@
   .lede{font-size:1.375rem;line-height:1.5;margin:2rem 0 1.25rem;max-width:36rem}
   .links{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font:500 1rem var(--sans);margin:0;padding:0;list-style:none}
 
-  /* The one memorable thing: a seismogram trace */
-  .trace{display:block;width:100%;height:80px;margin:3rem 0 0}
-  .trace path{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linejoin:round;
-              stroke-dasharray:3000;stroke-dashoffset:3000;animation:draw 2.6s cubic-bezier(.4,0,.2,1) .3s forwards}
-  @keyframes draw{to{stroke-dashoffset:0}}
-  @media (prefers-reduced-motion:reduce){.trace path{animation:none;stroke-dashoffset:0}}
-  .trace-note{font:italic 400 .95rem var(--serif);color:var(--muted);margin:.25rem 0 0;text-align:right}
 
   /* Sections */
   section{padding:3.5rem 0 0}
@@ -109,6 +102,25 @@
   .project{padding:1.1rem 0;border-top:1px solid var(--rule)}
   .project:first-of-type{border-top:0;padding-top:0}
   .project p{margin:.4rem 0 .4rem}
+  .subhead{font:500 1rem var(--sans);color:var(--muted);margin:2rem 0 .75rem}
+  .tags li.private{border-style:dashed}
+  .case p,.case li{margin:.5rem 0}
+  .case b{font:700 1rem var(--sans)}
+  .case ul.duties{margin:.25rem 0 .75rem;padding-left:1.1rem}
+  .project .meta + p{margin-top:.75rem}
+  /* Collapsible case study: the title is the toggle */
+  .case-toggle{all:unset;cursor:pointer;display:inline-flex;align-items:baseline;gap:.55rem;font:inherit;color:inherit;border-radius:2px}
+  .case-toggle::after{content:"";flex:none;width:.42rem;height:.42rem;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);
+                      transform:translateY(-.15rem) rotate(45deg);transition:transform .2s}
+  .case-toggle[aria-expanded="true"]::after{transform:translateY(.05rem) rotate(-135deg)}
+  .case-toggle:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+  .case-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .more-body{padding:.25rem 0 0 1rem;border-left:2px solid var(--rule);margin:.75rem 0 .25rem}
+  @media (prefers-reduced-motion:reduce){.case-toggle::after{transition:none}}
+  .project .finding{margin:.2rem 0 .4rem}
+  .project .finding b{font:700 1rem var(--sans)}
+  .detail{font:400 1rem/1.5 var(--sans);color:var(--ink);margin:0}
+  .links-inline{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;font:500 1rem var(--sans)}
   .project .meta{font:500 .95rem var(--sans);color:var(--muted);margin:0}
 
   .skills{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
@@ -152,13 +164,13 @@
          onerror="this.outerHTML='&lt;div class=&quot;photo&quot; aria-hidden=&quot;true&quot;&gt;KL&lt;/div&gt;'">
     <div>
       <h1>Kenzi Lamberto</h1>
-      <p class="role">Data analyst, Melbourne</p>
+      <p class="role">Data analyst, open to remote work globally or on-site in Indonesia</p>
     </div>
   </div>
 
-  <p class="lede">I turn messy financial and insurance data into tools people actually use. Three years as an actuarial and data analyst in Jakarta, now completing a Master of Data Science at the University of Melbourne.</p>
+  <p class="lede">I turn messy financial and insurance data into tools people actually use. Spent three years as an actuarial and data analyst in Jakarta, now completing a Master of Data Science at the University of Melbourne.</p>
 
-  <p class="now"><b>Currently</b> looking for data analyst and data scientist roles in Melbourne.</p>
+  <p class="now"><b>Currently</b> looking for remote data analyst and data scientist roles worldwide, and on-site roles in Indonesia.</p>
 
   <ul class="links">
     <li><a href="mailto:kenzilamberto.kl@gmail.com">Email</a></li>
@@ -167,17 +179,13 @@
     <li><a href="resume.pdf">Resume (PDF)</a></li>
   </ul>
 
-  <svg class="trace" viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0,40.6 L4,39.1 L8,41.0 L12,38.8 L16,41.1 L20,39.4 L24,39.4 L28,40.3 L32,38.6 L36,41.0 L40,40.2 L44,39.5 L48,39.5 L52,39.6 L56,40.6 L60,38.9 L64,40.8 L68,39.0 L72,39.8 L76,39.9 L80,39.3 L84,41.3 L88,38.9 L92,41.2 L96,39.9 L100,39.3 L104,40.3 L108,39.9 L112,40.4 L116,39.0 L120,40.2 L124,39.9 L128,39.9 L132,41.3 L136,39.0 L140,40.6 L144,38.7 L148,40.3 L152,39.2 L156,40.9 L160,39.8 L164,39.9 L168,40.6 L172,38.6 L176,41.2 L180,39.6 L184,39.0 L188,40.1 L192,39.0 L196,40.7 L200,39.0 L204,41.1 L208,39.9 L212,40.8 L216,40.4 L220,38.8 L224,41.3 L228,39.3 L232,39.8 L236,40.7 L240,40.0 L244,39.9 L248,39.7 L252,40.9 L256,39.1 L260,41.0 L264,39.1 L268,40.9 L272,40.8 L276,39.3 L280,41.0 L284,39.5 L288,40.7 L292,39.2 L296,39.9 L300,41.0 L304,39.5 L308,41.0 L312,39.3 L316,40.6 L320,40.8 L324,40.1 L328,40.3 L332,38.6 L336,41.0 L340,39.6 L344,39.6 L348,40.8 L352,40.1 L356,40.6 L360,39.5 L364,41.3 L368,40.1 L372,39.3 L376,41.0 L380,40.0 L384,40.4 L388,38.6 L392,40.6 L396,39.4 L400,41.2 L404,41.1 L408,38.9 L412,40.6 L416,38.7 L420,40.2 L424,38.9 L428,39.8 L432,39.5 L436,38.6 L440,40.6 L444,39.3 L448,41.2 L452,39.1 L456,39.1 L460,40.5 L464,39.2 L468,41.0 L472,39.0 L476,41.3 L480,39.0 L484,41.1 L488,40.1 L492,38.8 L496,41.3 L500,38.8 L504,40.7 L508,39.4 L512,41.2 L516,39.8 L520,38.8 L524,41.0 L528,38.7 L532,41.2 L536,39.2 L540,39.3 L544,40.8 L548,38.9 L552,41.2 L556,38.8 L560,40.9 L564,34.8 L568,30.0 L572,57.2 L576,16.6 L580,54.3 L584,21.0 L588,57.9 L592,20.5 L596,24.2 L600,39.1 L604,25.5 L608,55.3 L612,20.0 L616,51.9 L620,52.4 L624,45.8 L628,48.7 L632,33.5 L636,48.6 L640,30.3 L644,50.9 L648,41.3 L652,47.1 L656,52.8 L660,36.1 L664,47.8 L668,32.4 L672,46.9 L676,44.1 L680,43.1 L684,47.4 L688,37.2 L692,46.1 L696,31.4 L700,41.5 L704,34.2 L708,43.0 L712,44.2 L716,32.7 L720,44.6 L724,36.5 L728,44.1 L732,36.7 L736,39.3 L740,44.4 L744,36.1 L748,43.5 L752,36.8 L756,39.4 L760,38.1 L764,36.8 L768,43.7 L772,35.6 L776,43.6 L780,38.5 L784,42.2 L788,42.1 L792,38.6 L796,40.6 L800,37.7 L804,42.5 L808,36.6 L812,38.4 L816,39.6 L820,39.2 L824,41.2 L828,37.1 L832,40.2 L836,37.3 L840,41.1 L844,38.6 L848,38.4 L852,41.4 L856,38.7 L860,42.0 L864,38.4 L868,40.8 L872,41.1 L876,37.9 L880,42.3 L884,38.2 L888,39.9 L892,40.0 L896,41.7 L900,41.8 L904,38.0 L908,41.1 L912,38.0 L916,40.5 L920,39.6 L924,39.2 L928,40.0 L932,39.6 L936,41.2 L940,38.5 L944,40.9 L948,39.6 L952,38.8 L956,40.9 L960,38.8 L964,41.2 L968,38.8 L972,40.3 L976,40.4 L980,39.7 L984,40.9 L988,38.5 L992,41.1 L996,38.8 L1000,40.2" vector-effect="non-scaling-stroke"/>
-  </svg>
-  <p class="trace-note">Earthquakes, modelled: my first paper used copulas to model simultaneous ground shaking.</p>
 </header>
 
 <main>
 <section id="about">
   <h2>About</h2>
-  <p>I studied actuarial science at IPB University in Indonesia, then spent three years pricing insurance products, building profitability tools and cleaning national-scale datasets. I came to Melbourne on an Australia Awards Scholarship to go deeper on machine learning and statistical modelling.</p>
-  <p>I like work where the analysis has to survive contact with real decisions: a pricing call, a payout schedule, a compliance review. I also tutor Data Visualisation for Analytics and Critical Thinking with Data at the University of Melbourne.</p>
+  <p>I studied actuarial science at IPB University in Indonesia, then worked across insurance, consumer goods and banking: pricing insurance products, building profitability tools and cleaning national-scale datasets. I came to Melbourne on an Australia Awards Scholarship to go deeper on machine learning, and used it to branch out into wearable-sensor signals, computer vision, health data, and cloud pipelines.</p>
+  <p>I like analysis that has to survive contact with real decisions: a pricing call, a payout schedule, a compliance review. I also tutored Data Visualisation for Analytics and Critical Thinking with Data at the University of Melbourne.</p>
 </section>
 
 <section id="experience">
@@ -239,13 +247,66 @@
 <section id="projects">
   <h2>Projects</h2>
 
+  <div class="project case">
+    <h3><button class="case-toggle" type="button" aria-expanded="true" aria-controls="capstone-details">Stress detection from wearable sensors</button></h3>
+    <p class="meta">Industry capstone, Master of Data Science, University of Melbourne, 2026 · Team of five</p>
+    <div class="more-body" id="capstone-details">
+        <p><b>Problem.</b> Exercise raises heart rate and sweating much like stress does, so stress alerts on wearables can misfire when someone is just moving. An Australian health-technology start-up asked us to look at how to make them more reliable.</p>
+        <p><b>Approach.</b> Using public datasets, the team built a two-step detector that checks for movement first, then compares each person with their own resting baseline. All models were tested on people they had never seen.</p>
+        <p><b>My role.</b> I coordinated the team’s delivery and led one of its technical streams.</p>
+        <ul class="duties">
+          <li><b>Coordination:</b> planned the final presentation and report, split the work into sections with clear owners, set up the review process, and was the team’s contact for the academic supervisors.</li>
+          <li><b>Technical:</b> led the wearable-sensor analysis, estimating heart rate, breathing rate, blood oxygen and heart-rate variability from the device’s optical signal and checking them against reference devices. Designed a quality check that lets the device withhold readings it is likely to get wrong, and ran controlled tests to find out why errors grow during movement.</li>
+        </ul>
+        <p><b>Outcome.</b> The two-step design greatly reduced false alarms during exercise compared with the baseline model. My analysis showed which measurements were reliable enough to use.</p>
+        <p class="meta">Details available to discuss in interview.</p>
+    </div>
+    <ul class="tags" aria-label="Tools"><li>Python</li><li>pandas</li><li>SciPy</li><li>scikit-learn</li><li>PyTorch</li><li class="private">Confidential</li></ul>
+  </div>
+
   <div class="project">
-    <h3><a href="https://mdap-internship.github.io/interns/kenzi-lamberto-kenzilamberto/">Spotify listening dashboard</a></h3>
-    <p>My MDAP internship report: what I built, where the project changed direction, and what I learned along the way.</p>
+    <h3>Spotify Wrapped Unpacked</h3>
+    <p>A Melbourne Conservatorium of Music study of how young people’s Spotify listening relates to their sense of agency in choosing music. As an MDAP intern, I built the pipeline that extracts participants’ Spotify listening histories and the first dashboard prototype of their song choices.</p>
+    <p class="links-inline"><a href="https://www.unimelb.edu.au/mdap/research/2026-collaborations/spotify-wrapped-unpacked">Project page (University of Melbourne)</a> <a href="https://mdap-internship.github.io/interns/kenzi-lamberto-kenzilamberto/">My internship report</a></p>
     <ul class="tags" aria-label="Tools"><li>Python</li><li>Data pipelines</li><li>Dashboard design</li></ul>
   </div>
 
-  <!-- Add your capstone here: copy the block above and change the text, link and tags. -->
+  <h3 class="subhead">Student projects</h3>
+
+  <div class="project">
+    <h3>Predicting house prices from a single photo</h3>
+    <p class="meta">COMP90086 Computer Vision, University of Melbourne, 2026 · Team of two</p>
+    <p>Predicted Southern California house prices from one exterior photo, trained on 8,000 listings. I fine-tuned the Vision Transformer (DINOv2) and built the stacking ensemble, which explained 63% of price variation in cross-validation.</p>
+    <p class="finding"><b>Key finding:</b> Frozen image–text (CLIP-family) features beat every model we fine-tuned.</p>
+    <ul class="tags" aria-label="Tools"><li>Python</li><li>PyTorch</li><li>Vision Transformers</li><li>CLIP</li><li>scikit-learn</li></ul>
+  </div>
+
+  <div class="project">
+    <h3>Predicting ICU readmission after ward transfer</h3>
+    <p class="meta">COMP90089 Machine Learning Applications for Health, University of Melbourne, 2026 · Team of three</p>
+    <p>Predicted which ICU patients would need intensive or step-down care again within 48 hours of moving to a ward, using 61,535 transfers from the MIMIC-IV hospital database. I built the patient cohort and readmission outcome from raw transfer records, and the preprocessing pipeline fitted only on training patients.</p>
+    <p class="finding"><b>Key finding:</b> Tuned XGBoost added nothing over logistic regression (test AUROC 0.64 for both).</p>
+    <ul class="tags" aria-label="Tools"><li>Python</li><li>scikit-learn</li><li>XGBoost</li><li>MIMIC-IV</li></ul>
+  </div>
+
+  <div class="project">
+    <h3>Tracking Australian fuel-price sentiment on the cloud</h3>
+    <p class="meta">COMP90024 Cluster and Cloud Computing, University of Melbourne, 2026 · Team of five</p>
+    <p>Built a cloud pipeline on the Nectar Research Cloud that collects Mastodon, Bluesky, Reddit and GDELT news posts about Australian fuel prices, scores their sentiment and compares it with official ACCC petrol prices. I led the Reddit harvester, including retry and back-off for Reddit’s rate limits, and co-led the backend architecture and the GDELT harvester.</p>
+    <p class="finding"><b>Key finding:</b> Social media sentiment turned negative as petrol prices rose in March 2026 (Spearman ρ = −0.59).</p>
+    <ul class="tags" aria-label="Tools"><li>Python</li><li>Kubernetes</li><li>Docker</li><li>Fission</li><li>Redis</li><li>Elasticsearch</li></ul>
+  </div>
+
+  <div class="project">
+    <h3>Predicting esports match results from hero picks</h3>
+    <p class="meta">COMP90051 Statistical Machine Learning, University of Melbourne, 2025 · Team of three</p>
+    <p>Compared logistic regression, LightGBM and the TabM neural network for predicting Mobile Legends tournament results from the hero draft alone, using 10,000+ games and nested cross-validation. I built the TabM model, which scored best once hero-synergy embeddings were added (AUC 0.594).</p>
+    <p class="finding"><b>Key finding:</b> Draft picks alone carry little signal, so player skill and in-game play likely decide most matches.</p>
+    <ul class="tags" aria-label="Tools"><li>Python</li><li>Neural networks</li><li>LightGBM</li><li>scikit-learn</li></ul>
+  </div>
+
+  <!-- To add another student project, copy the block above. For a shareable report, put the PDF in a
+       "reports" folder and wrap the title in a link: <a href="reports/FILE-NAME.pdf" target="_blank" rel="noopener">Title (PDF)</a> -->
 </section>
 
 <section id="publications">
@@ -264,14 +325,16 @@
     <div class="when">2025 – 2026</div>
     <div>
       <h3>Master of Data Science</h3>
-      <p class="where">The University of Melbourne. WAM 78.63, Australia Awards Scholarship</p>
+      <p class="where">The University of Melbourne</p>
+      <p class="detail">WAM 78.96/100.00 · Australia Awards Scholarship</p>
     </div>
   </div>
   <div class="row">
     <div class="when">2017 – 2021</div>
     <div>
       <h3>BSc (Honours) in Actuarial Science</h3>
-      <p class="where">IPB University. GPA 3.87/4.00, Unggulan Scholarship</p>
+      <p class="where">IPB University</p>
+      <p class="detail">GPA 3.87/4.00 · Unggulan Scholarship</p>
     </div>
   </div>
 </section>
@@ -286,11 +349,17 @@
 </main>
 
 <footer id="contact">
-  Open to data analyst and data scientist roles in Melbourne. <a href="mailto:kenzilamberto.kl@gmail.com">Get in touch</a>.
+  Open to remote data analyst and data scientist roles worldwide, and to on-site roles in Indonesia. <a href="mailto:kenzilamberto.kl@gmail.com">Get in touch</a>.
 </footer>
 
 </div>
 <script>
+  document.querySelectorAll(".case-toggle").forEach(function(btn){
+    var body=document.getElementById(btn.getAttribute("aria-controls"));
+    function set(open){btn.setAttribute("aria-expanded",open?"true":"false");body.hidden=!open}
+    set(false);
+    btn.addEventListener("click",function(){set(btn.getAttribute("aria-expanded")!=="true")});
+  });
   (function(){
     var root=document.documentElement, btn=document.getElementById("theme-toggle");
     function label(){btn.setAttribute("aria-label", root.getAttribute("data-theme")==="dark"?"Switch to light theme":"Switch to dark theme")}
